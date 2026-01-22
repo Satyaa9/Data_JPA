@@ -30,33 +30,51 @@ public class Shopcontroller {
 	@Autowired
 	ShopServices services;
 	
+	//Getting info of single Student
 	@GetMapping("/student")
 	student getStudent() {
 		return services.getStudent();
 	}
 	
+	//Getting name of Student from DB
 	@GetMapping("/studentname")
 	String getStudentName() {
 		return services.getName();
 	}
 	
+	
+	//Getting all students
 	@GetMapping("/allstudents")
 	List<student> allStudents(){
 		return studentRepo.findAll();
 	}
 	
+	
+	//Adding student to db
 	@PostMapping("/addstudent")
 	student addStudent (@RequestBody student obj) {
 		return studentRepo.save(obj);
 		
 	}
 	
+	
+	//Accessing student by age
 	@GetMapping("/studentByAge/{age}")
 	List<student> getStudentByAge(@PathVariable int age) {
 		
 		List<student> students = studentRepo.findByAge(age);
 		
 		return studentRepo.findByAge(age);
+	}
+	
+	
+	//Accessing student by name
+	@GetMapping("/studentByName/{name}")
+	List<student> getStudentByName(@PathVariable String name){
+		List<student> students2 = studentRepo.findByName(name);
+		
+		return studentRepo.findByName(name);
+	
 		
 	}
 }
